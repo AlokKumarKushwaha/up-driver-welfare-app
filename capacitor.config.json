@@ -1,0 +1,13 @@
+{
+  "appId": "org.updriverwelfare.app",
+  "appName": "UP ड्राइवर महासंघ",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": [
+      "up-driver-union.web.app",
+      "*.web.app",
+      "*.firebaseapp.com"
+    ]
+  }
+}

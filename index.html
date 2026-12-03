@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>ऑल उत्तर प्रदेश ड्राइवर वेलफेयर एसोसिएशन</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN (pinned fast jsDelivr + unpkg fallback) -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" onload="window.safeCreateIcons && window.safeCreateIcons()" onerror="var s=document.createElement('script');s.src='https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js';s.onload=function(){window.safeCreateIcons&&window.safeCreateIcons()};document.head.appendChild(s);"></script>
+  <!-- QRCode.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Firebase Compat SDKs (Real-time Cloud Sync across all devices) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <!-- 75 UP Districts, Firebase Config & Cloud Backend -->
+  <script src="districts.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="backend.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Yantramanav:wght@500;700;900&display=swap');
+    body {
+      font-family: 'Hind', sans-serif;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .heading-font {
+      font-family: 'Yantramanav', sans-serif;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes pulse-sos {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 16px rgba(239, 68, 68, 0); }
+    }
+    .sos-btn-pulse {
+      animation: pulse-sos 2s infinite;
+    }
+    .safe-top {
+      padding-top: max(12px, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            saffron: {
+              50: '#fff9eb',
+              100: '#ffefc6',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            },
+            union: {
+              red: '#dc2626',
+              gold: '#f59e0b',
+              green: '#16a34a',
+              navy: '#1e3a8a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-100 text-gray-800 antialiased selection:bg-amber-400 selection:text-black">
+
+  <!-- Desktop wrapper to simulate smartphone or allow full view -->
+  <div class="h-[100dvh] sm:min-h-screen flex flex-col items-center justify-start sm:py-6 overflow-hidden sm:overflow-auto">
+    
+    <!-- Mobile Screen Frame Container -->
+    <div id="appContainer" class="w-full max-w-md bg-white sm:rounded-3xl sm:shadow-2xl flex flex-col h-[100dvh] sm:h-[850px] relative overflow-hidden border-gray-200 sm:border-8 sm:border-gray-800">
+      
+      <!-- Top Banner Bar (Union Identity) -->
+      <header class="bg-gradient-to-r from-red-700 via-red-600 to-amber-600 text-white px-3 pb-3 safe-top shadow-md flex-shrink-0 z-40">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2.5">
+            <div class="w-11 h-11 rounded-full bg-white p-0.5 shadow flex-shrink-0 flex items-center justify-center">
+              <div class="w-full h-full rounded-full border border-amber-500 bg-amber-50 flex items-center justify-center text-red-600 font-black text-xs text-center leading-none">
+                <span>UP<br>ड्राइवर</span>
+              </div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-amber-200 tracking-wider">!! ड्राइवर एकता ज़िन्दाबाद !!</div>
+              <h1 class="text-sm font-black leading-tight heading-font">ऑल उत्तर प्रदेश ड्राइवर वेलफेयर एसोसिएशन</h1>
+              <div class="text-[9px] text-gray-100 font-medium">पंजीकरण: CSU00612/2025-2026 | महासंघ</div>
+            </div>
+          </div>
+          
+          <div class="flex items-center space-x-1.5">
+            <!-- Admin Lock Button (Inline SVG so always visible) -->
+            <button id="adminLockBtn" onclick="openAdminAuthModal()" title="अध्यक्ष जी एडमिन पैनल" class="w-8 h-8 rounded-full bg-black/20 hover:bg-black/30 flex items-center justify-center text-amber-200 text-xs transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </button>
+            <!-- Night Mode Toggle (Inline SVG so always visible) -->
+            <button id="themeToggleBtn" onclick="toggleNightMode()" class="w-8 h-8 rounded-full bg-black/20 hover:bg-black/30 flex items-center justify-center text-amber-200 text-xs transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Emergency Ticker -->
+        <div class="mt-2 bg-black/30 rounded-lg px-2 py-1 flex items-center justify-between text-[11px]">
+          <span id="cloudStatusBadge" class="flex items-center space-x-1 text-amber-300 font-semibold text-[10px]">
+            <span class="w-2 h-2 rounded-full bg-amber-400 inline-block mr-1"></span>
+            लोकल मोड
+          </span>
+          <a href="tel:8827749445" class="text-white hover:text-amber-200 font-bold tracking-wide flex items-center gap-1">
+            <i data-lucide="phone-call" class="w-3 h-3 text-green-400"></i> 8827749445 (बलिया शाखा)
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Content Area (Scrollable Views) -->
+      <main id="mainContent" class="flex-1 overflow-y-auto hide-scrollbar pb-8 bg-gray-50">
+        
+        <!-- ================= TAB 1: CHOWPAL (FEED & UPDATES) ================= -->
+        <section id="tab-chowpal" class="p-3 space-y-3">
+
+          <!-- Admin Mode Active Banner (Shown when President unlocks admin) -->
+          <div id="adminActiveBanner" class="hidden bg-amber-100 border border-amber-400 text-amber-900 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+            <span class="font-bold flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-amber-700"></i>
+              अध्यक्ष जी मोड चालू है (पोस्ट हटाने का अधिकार)
+            </span>
+            <button onclick="logoutAdmin()" class="bg-amber-700 text-white px-2 py-0.5 rounded-lg text-[10px] font-bold">बंद करें</button>
+          </div>
+
+          <!-- Voice & Post Quick Action Box -->
+          <div class="bg-white rounded-2xl p-3 shadow-sm border border-gray-200">
+            <div class="flex items-center justify-between mb-2 text-[11px]">
+              <button onclick="openDriverLoginModal()" class="flex items-center space-x-1.5 text-gray-700 hover:text-red-600 font-semibold">
+                <span id="headerDriverBadge" class="inline-flex items-center gap-1 bg-green-50 text-green-700 border border-green-200 px-2 py-0.5 rounded-full">
+                  <i data-lucide="user" class="w-3 h-3"></i> लॉगिन करें
+                </span>
+              </button>
+              <button onclick="openDriverLoginModal()" class="text-red-600 font-bold text-[10px] underline">नाम/प्रोफाइल बदलें</button>
+            </div>
+
+            <div class="flex items-center space-x-2 mb-2.5">
+              <div id="composerAvatar" class="w-9 h-9 rounded-full bg-red-100 text-red-700 flex items-center justify-center font-bold text-sm overflow-hidden flex-shrink-0">
+                ड्राइवर
+              </div>
+              <button onclick="openCreatePostModal()" class="flex-1 text-left bg-gray-100 hover:bg-gray-200 text-gray-500 text-xs font-medium py-2 px-3 rounded-xl transition">
+                रास्ते का हाल या कोई सूचना शेयर करें...
+              </button>
+            </div>
+            
+            <div class="flex items-center justify-between pt-2 border-t border-gray-100 text-xs">
+              <button onclick="startVoiceRecordDemo()" class="flex items-center space-x-1.5 text-red-600 hover:bg-red-50 py-1 px-2 rounded-lg font-semibold transition">
+                <i data-lucide="mic" class="w-4 h-4"></i>
+                <span>बोलकर बताएं</span>
+              </button>
+              <button onclick="openCreatePostModal('जाम / ट्रैफिक अलर्ट')" class="flex items-center space-x-1.5 text-amber-600 hover:bg-amber-50 py-1 px-2 rounded-lg font-semibold transition">
+                <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                <span>जाम अलर्ट</span>
+              </button>
+              <button onclick="openCreatePostModal('आरटीओ चेकिंग')" class="flex items-center space-x-1.5 text-blue-600 hover:bg-blue-50 py-1 px-2 rounded-lg font-semibold transition">
+                <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                <span>चेकिंग अलर्ट</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- District Filter Pills + Search All 75 Districts Button + Refresh -->
+          <div class="flex items-center space-x-1.5 overflow-x-auto hide-scrollbar py-1">
+            <button onclick="manualRefreshPosts()" class="bg-blue-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-full whitespace-nowrap shadow-sm flex items-center gap-1 flex-shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> रिफ्रेश
+            </button>
+            <button onclick="openDistrictPicker('filter')" class="bg-gray-900 text-white text-xs font-bold px-3 py-1.5 rounded-full whitespace-nowrap shadow-sm flex items-center gap-1 flex-shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> 75 जिले खोजें
+            </button>
+            <button id="pill-all" onclick="filterPosts('all', this)" class="district-pill active bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full whitespace-nowrap shadow-sm flex-shrink-0">
+              सभी जिले (UP)
+            </button>
+            <button id="pill-selected" class="hidden district-pill bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full whitespace-nowrap shadow-sm flex-shrink-0"></button>
+            <button onclick="filterPosts('बलिया', this)" class="district-pill bg-white text-gray-700 border border-gray-300 text-xs font-medium px-3 py-1.5 rounded-full whitespace-nowrap hover:bg-gray-100 flex-shrink-0">
+              बलिया
+            </button>
+            <button onclick="filterPosts('वाराणसी', this)" class="district-pill bg-white text-gray-700 border border-gray-300 text-xs font-medium px-3 py-1.5 rounded-full whitespace-nowrap hover:bg-gray-100 flex-shrink-0">
+              वाराणसी
+            </button>
+            <button onclick="filterPosts('लखनऊ', this)" class="district-pill bg-white text-gray-700 border border-gray-300 text-xs font-medium px-3 py-1.5 rounded-full whitespace-nowrap hover:bg-gray-100 flex-shrink-0">
+              लखनऊ
+            </button>
+            <button onclick="filterPosts('गोरखपुर', this)" class="district-pill bg-white text-gray-700 border border-gray-300 text-xs font-medium px-3 py-1.5 rounded-full whitespace-nowrap hover:bg-gray-100 flex-shrink-0">
+              गोरखपुर
+            </button>
+            <button onclick="filterPosts('प्रयागराज', this)" class="district-pill bg-white text-gray-700 border border-gray-300 text-xs font-medium px-3 py-1.5 rounded-full whitespace-nowrap hover:bg-gray-100 flex-shrink-0">
+              प्रयागराज
+            </button>
+            <button onclick="filterPosts('आगरा', this)" class="district-pill bg-white text-gray-700 border border-gray-300 text-xs font-medium px-3 py-1.5 rounded-full whitespace-nowrap hover:bg-gray-100 flex-shrink-0">
+              आगरा
+            </button>
+          </div>
+
+          <!-- Official Announcement Card -->
+          <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-l-4 border-amber-500 rounded-xl p-3 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                <i data-lucide="megaphone" class="w-3 h-3"></i> यूनियन अध्यक्ष संदेश
+              </span>
+              <span class="text-[10px] text-gray-500">बलिया हेड ऑफिस</span>
+            </div>
+            <h4 class="text-xs font-bold text-gray-900 mt-1.5">सभी ड्राइवर भाइयों के लिए डिजिटल पहचान पत्र (ID Card) अनिवार्य</h4>
+            <p class="text-xs text-gray-700 mt-1 leading-relaxed">
+              "रास्ते में किसी भी आरटीओ या पुलिस परेशानी के समय यूनियन का डिजिटल कार्ड आपकी सुरक्षा की गारंटी है। सभी भाई 'पहचान पत्र' टैब से अपना फोटो सहित कार्ड तैयार कर लें।"
+            </p>
+            <div class="mt-2 flex items-center justify-between text-[11px] text-gray-600">
+              <span class="font-bold text-red-700">- नन्दू भारद्वाज (जिला अध्यक्ष, बलिया)</span>
+              <button onclick="speakText('सभी ड्राइवर भाइयों के लिए डिजिटल पहचान पत्र अनिवार्य। रास्ते में किसी भी आरटीओ या पुलिस परेशानी के समय यूनियन का डिजिटल कार्ड आपकी सुरक्षा की गारंटी है।')" class="text-amber-700 hover:text-amber-900 flex items-center gap-1 font-semibold">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> ऑडियो सुनें
+              </button>
+            </div>
+          </div>
+
+          <!-- Feed Posts Container -->
+          <div id="feedList" class="space-y-3">
+            <!-- Dynamic Posts Loaded by JS -->
+          </div>
+        </section>
+
+        <!-- ================= TAB 2: ID CARD (DIGITAL IDENTITY & PHOTO UPLOAD) ================= -->
+        <section id="tab-idcard" class="p-3 hidden space-y-4">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
+                <i data-lucide="id-card" class="w-5 h-5 text-red-600"></i>
+                डिजिटल ड्राइवर पहचान पत्र
+              </h2>
+              <button onclick="openDriverLoginModal()" class="bg-green-600 hover:bg-green-700 text-white font-bold text-[11px] py-1 px-2.5 rounded-lg flex items-center gap-1 shadow">
+                <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> नया/बदलें
+              </button>
+            </div>
+            <p class="text-xs text-gray-500 mt-0.5">
+              अपना फोटो अपलोड करें — यह कार्ड यूनियन सदस्यता का प्रमाण है।
+            </p>
+
+            <!-- Realistic ID Card Preview -->
+            <div id="idCardElement" class="mt-4 bg-gradient-to-br from-amber-50 via-white to-red-50 border-2 border-amber-500 rounded-2xl p-4 shadow-md relative overflow-hidden">
+              <!-- Watermark Stamp -->
+              <div class="absolute right-2 bottom-6 opacity-10 pointer-events-none text-red-800 font-black text-6xl rotate-[-20deg]">
+                सत्यापित
+              </div>
+
+              <!-- Card Header -->
+              <div class="flex items-center space-x-2 border-b-2 border-red-600 pb-2">
+                <div class="w-10 h-10 rounded-full border-2 border-amber-500 bg-white flex items-center justify-center text-red-600 font-extrabold text-[10px] text-center leading-tight flex-shrink-0">
+                  UP<br>संघ
+                </div>
+                <div>
+                  <h3 class="text-xs font-black text-red-700 leading-tight">ऑल उत्तर प्रदेश ड्राइवर वेलफेयर एसोसिएशन</h3>
+                  <p class="text-[9px] text-gray-600 font-semibold">(ड्राइवर महासंघ) | पंजी. संख्या: CSU00612/2025-2026</p>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="mt-3 flex space-x-3 items-center">
+                <!-- Driver Photo with Upload Overlay -->
+                <label class="w-20 h-24 bg-gray-200 rounded-xl overflow-hidden border-2 border-amber-400 flex-shrink-0 relative flex flex-col items-center justify-center cursor-pointer group">
+                  <img id="cardPhotoImg" src="" alt="Driver" class="w-full h-full object-cover hidden">
+                  <div id="cardPhotoPlaceholder" class="flex flex-col items-center justify-center text-gray-500 text-center p-1">
+                    <i data-lucide="camera" class="w-6 h-6 text-red-600 mb-0.5"></i>
+                    <span class="text-[9px] font-bold leading-tight">फोटो जोड़ें</span>
+                  </div>
+                  <span id="cardStatusBadge" class="absolute bottom-0 inset-x-0 bg-amber-600 text-white text-[8px] text-center font-bold py-0.5">प्रोफाइल</span>
+                  <input type="file" accept="image/*" class="hidden" onchange="handleIDCardPhotoUpload(this)">
+                </label>
+
+                <!-- Driver Details -->
+                <div class="flex-1 space-y-1 text-xs">
+                  <div>
+                    <span class="text-[10px] text-gray-500 block">सदस्य का नाम</span>
+                    <span id="cardName" class="font-bold text-gray-900 text-sm">लॉगिन करें</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-1 text-[11px]">
+                    <div>
+                      <span class="text-[9px] text-gray-500 block">सदस्यता संख्या</span>
+                      <span id="cardMemberNo" class="font-bold text-red-600">--</span>
+                    </div>
+                    <div>
+                      <span class="text-[9px] text-gray-500 block">रक्त समूह (Blood)</span>
+                      <span id="cardBlood" class="font-bold text-gray-800">--</span>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-1 text-[11px]">
+                    <div>
+                      <span class="text-[9px] text-gray-500 block">ड्राइविंग लाइसेंस (DL)</span>
+                      <span id="cardDL" class="font-bold text-gray-800">--</span>
+                    </div>
+                    <div>
+                      <span class="text-[9px] text-gray-500 block">जिला</span>
+                      <span id="cardDistrict" class="font-bold text-gray-800">--</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Footer with QR Code -->
+              <div class="mt-3 pt-2 border-t border-dashed border-gray-300 flex items-center justify-between">
+                <div class="text-[9px] text-gray-600 space-y-0.5">
+                  <p class="font-bold text-gray-800">जारीकर्ता: नन्दू भारद्वाज (जिला अध्यक्ष)</p>
+                  <p>शाखा कार्यालय: कटहल नाला, बलिया (मो: 8827749445)</p>
+                  <p class="text-green-700 font-bold">वैधता: 31 मार्च 2027 तक</p>
+                </div>
+                <div id="qrcode" class="p-1 bg-white border border-gray-300 rounded-md"></div>
+              </div>
+            </div>
+
+            <!-- Card Actions -->
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <label class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow transition cursor-pointer">
+                <i data-lucide="camera" class="w-4 h-4"></i> फोटो अपलोड करें
+                <input type="file" accept="image/*" class="hidden" onchange="handleIDCardPhotoUpload(this)">
+              </label>
+              <button onclick="openDriverLoginModal()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="edit-3" class="w-4 h-4"></i> जानकारी बदलें
+              </button>
+              <button onclick="downloadCardAlert()" class="col-span-2 bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow transition">
+                <i data-lucide="download" class="w-4 h-4"></i> कार्ड डाउनलोड / प्रिंट करें
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 3: SOS EMERGENCY ================= -->
+        <section id="tab-sos" class="p-3 hidden space-y-4">
+          <div class="bg-red-50 border-2 border-red-500 rounded-2xl p-4 text-center">
+            <span class="inline-flex items-center gap-1 bg-red-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+              <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> 24x7 इमरजेंसी ड्राइवर सुरक्षा
+            </span>
+            <h2 class="text-lg font-black text-gray-900 heading-font">मुसीबत में तुरंत सहायता (SOS)</h2>
+            <p class="text-xs text-gray-600 mt-1 max-w-xs mx-auto">
+              हाईवे पर एक्सीडेंट, गाड़ी खराब होने, या पुलिस/प्रशासनिक विवाद के समय नीचे दिया गया लाल बटन दबाएं।
+            </p>
+
+            <!-- Big Glowing SOS Button -->
+            <div class="my-6 flex justify-center">
+              <button onclick="triggerEmergencySOS()" class="w-36 h-36 rounded-full bg-gradient-to-br from-red-600 to-red-700 text-white font-black text-2xl flex flex-col items-center justify-center shadow-xl sos-btn-pulse hover:scale-105 active:scale-95 transition">
+                <i data-lucide="phone-call" class="w-9 h-9 mb-1"></i>
+                <span>SOS</span>
+                <span class="text-[10px] font-medium tracking-normal">मदद के लिए दबाएं</span>
+              </button>
+            </div>
+
+            <div class="bg-white rounded-xl p-3 border border-red-200 text-left text-xs space-y-1">
+              <div class="flex items-center justify-between text-gray-500 text-[10px]">
+                <span class="flex items-center gap-1 font-semibold text-gray-700">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-red-500"></i> लाइव सहायता
+                </span>
+                <span class="text-green-600 font-bold">GPS सक्रिय</span>
+              </div>
+              <p id="sosLocationText" class="font-bold text-gray-800 text-xs">लोकेशन ऑटो-डिटेक्ट की जाएगी</p>
+              <p class="text-[10px] text-gray-500">बटन दबाते ही यूनियन एडमिन व अध्यक्ष जी को अलर्ट और कॉल जाएगी।</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-3 shadow-sm border border-gray-200 space-y-2">
+            <h3 class="text-xs font-bold text-gray-800">सीधे फोन करें:</h3>
+            
+            <a href="tel:8827749445" class="flex items-center justify-between p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 transition">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center">
+                  <i data-lucide="user-check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-gray-900">नन्दू भारद्वाज (जिला अध्यक्ष)</div>
+                  <div class="text-[10px] text-gray-600">बलिया यूनियन हेड ऑफिस</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-amber-700 bg-amber-200/60 px-2.5 py-1 rounded-lg flex items-center gap-1">
+                <i data-lucide="phone" class="w-3 h-3"></i> कॉल करें
+              </span>
+            </a>
+
+            <a href="tel:1033" class="flex items-center justify-between p-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center">
+                  <i data-lucide="truck" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-gray-900">1033 (नेशनल हाईवे हेल्पलाइन)</div>
+                  <div class="text-[10px] text-gray-600">क्रेन, टोइंग और एम्बुलेंस सहायता</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-blue-700 bg-blue-200/60 px-2.5 py-1 rounded-lg flex items-center gap-1">
+                <i data-lucide="phone" class="w-3 h-3"></i> कॉल करें
+              </span>
+            </a>
+
+            <a href="tel:112" class="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 hover:bg-gray-100 border border-gray-200 transition">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-full bg-gray-800 text-white flex items-center justify-center">
+                  <i data-lucide="shield" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-gray-900">112 (यूपी पुलिस इमरजेंसी)</div>
+                  <div class="text-[10px] text-gray-600">तात्कालिक पुलिस सहायता</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-gray-700 bg-gray-200 px-2.5 py-1 rounded-lg flex items-center gap-1">
+                <i data-lucide="phone" class="w-3 h-3"></i> कॉल करें
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <!-- ================= TAB 4: RULES & WELFARE ================= -->
+        <section id="tab-rules" class="p-3 hidden space-y-3">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200">
+            <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
+              <i data-lucide="book-open" class="w-5 h-5 text-amber-600"></i>
+              ड्राइवर अधिकार व चालान नियम
+            </h2>
+            <p class="text-xs text-gray-500 mt-0.5">
+              कोई भी अवैध वसूली न कर सके, इसलिए अपने कानूनी अधिकार जानें।
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+              <button onclick="toggleAccordion('acc1')" class="w-full p-3 text-left font-bold text-xs flex justify-between items-center text-gray-900 bg-gray-50">
+                <span>1. क्या पुलिस गाड़ी की चाबी निकाल सकती है?</span>
+                <i id="icon-acc1" data-lucide="chevron-down" class="w-4 h-4 text-gray-500 transition"></i>
+              </button>
+              <div id="content-acc1" class="p-3 text-xs text-gray-700 border-t border-gray-100 hidden leading-relaxed space-y-1">
+                <p class="font-bold text-red-600">जवाब: बिल्कुल नहीं!</p>
+                <p>मोटर वाहन अधिनियम (MV Act) के तहत किसी भी पुलिसकर्मी या आरटीओ अधिकारी को गाड़ी की चाबी जबरन निकालने का अधिकार नहीं है।</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+              <button onclick="toggleAccordion('acc2')" class="w-full p-3 text-left font-bold text-xs flex justify-between items-center text-gray-900 bg-gray-50">
+                <span>2. डिजीलॉकर (DigiLocker) और mParivahan दस्तावेज़</span>
+                <i id="icon-acc2" data-lucide="chevron-down" class="w-4 h-4 text-gray-500 transition"></i>
+              </button>
+              <div id="content-acc2" class="p-3 text-xs text-gray-700 border-t border-gray-100 hidden leading-relaxed space-y-1">
+                <p class="font-bold text-green-700">जवाब: मोबाइल में दिखाना 100% मान्य है।</p>
+                <p>सड़क परिवहन मंत्रालय (MoRTH) के आदेशानुसार डिजीलॉकर या mParivahan ऐप में मौजूद DL और RC कानूनी रूप से पूरी तरह वैध हैं।</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+              <button onclick="toggleAccordion('acc3')" class="w-full p-3 text-left font-bold text-xs flex justify-between items-center text-gray-900 bg-gray-50">
+                <span>3. यूनियन वेलफेयर स्कीम (बीमा व बच्चों की पढ़ाई)</span>
+                <i id="icon-acc3" data-lucide="chevron-down" class="w-4 h-4 text-gray-500 transition"></i>
+              </button>
+              <div id="content-acc3" class="p-3 text-xs text-gray-700 border-t border-gray-100 hidden leading-relaxed space-y-1">
+                <p class="font-bold text-amber-700">कल्याणकारी सहायता:</p>
+                <ul class="list-disc pl-4 space-y-1 text-gray-600">
+                  <li>दुर्घटना में घायल होने पर त्वरित आर्थिक मदद।</li>
+                  <li>ड्राइवर बच्चों के लिए छात्रवृत्ति और मेधावी सम्मान।</li>
+                  <li>यूनियन के पैनल वकीलों द्वारा निशुल्क कानूनी सलाह।</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-3 border border-gray-200 shadow-sm flex items-center justify-between text-[11px] text-gray-500">
+            <span>ऐप वर्जन: <span id="currentAppVersionLabel" class="font-bold text-gray-800">v2.2.0</span></span>
+            <button onclick="manualCheckForUpdates()" class="bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold px-2.5 py-1 rounded-lg border border-blue-200 flex items-center gap-1">
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i> अपडेट चेक करें
+            </button>
+          </div>
+        </section>
+
+        <!-- ================= TAB 5: DIRECTORY (ALL 75 UP DISTRICTS) ================= -->
+        <section id="tab-directory" class="p-3 hidden space-y-3">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200">
+            <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
+              <i data-lucide="users" class="w-5 h-5 text-red-600"></i>
+              उत्तर प्रदेश 75 जिले संपर्क सूची
+            </h2>
+            <p class="text-xs text-gray-500 mt-0.5">
+              हिंदी या इंग्लिश में जिले का नाम लिखें (जैसे: Ballia, लखनऊ, Agra)
+            </p>
+            <div class="mt-3 relative">
+              <input type="text" id="directorySearchInput" oninput="searchDirectory()" placeholder="जिला या नाम लिखें (जैसे Ballia, वाराणसी)..." class="w-full bg-gray-50 border border-gray-300 rounded-xl pl-9 pr-8 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-red-500">
+              <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-2.5"></i>
+              <button onclick="clearDirectorySearch()" class="absolute right-2.5 top-2 text-gray-400 hover:text-gray-600">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Leaders List -->
+          <div id="directoryList" class="space-y-2">
+            <!-- Dynamic 75 District Leaders loaded by JS -->
+          </div>
+        </section>
+
+        <!-- ================= TAB 6: ADMIN & DEVELOPER PORTAL ================= -->
+        <section id="tab-admin" class="p-3 hidden space-y-3">
+          <div class="bg-amber-500 text-white rounded-2xl p-4 shadow-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] bg-black/20 font-bold px-2 py-0.5 rounded uppercase">यूनियन एडमिनिस्ट्रेशन</span>
+                <h2 class="text-base font-black heading-font mt-1">अध्यक्ष जी व डेवलपर पैनल</h2>
+              </div>
+              <button onclick="switchTab('chowpal')" class="bg-black/30 hover:bg-black/40 text-xs px-2.5 py-1 rounded-lg">बाहर निकलें</button>
+            </div>
+            <p class="text-xs text-amber-100 mt-1">कार्ड मंज़ूरी, गलत पोस्ट हटाना, SOS अलर्ट, और नया ऐप अपडेट पब्लिश करें।</p>
+          </div>
+
+          <!-- Admin Summary Stats -->
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-white rounded-2xl p-3 border border-amber-200 shadow-sm text-center">
+              <div class="text-[11px] text-gray-500 font-semibold">नये लंबित आवेदन</div>
+              <div id="statPendingCount" class="text-2xl font-black text-amber-600">0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-3 border border-green-200 shadow-sm text-center">
+              <div class="text-[11px] text-gray-500 font-semibold">कुल सत्यापित पहचान पत्र</div>
+              <div id="statApprovedCount" class="text-2xl font-black text-green-600">0</div>
+            </div>
+          </div>
+
+          <!-- Pending Applications List -->
+          <div class="bg-white rounded-2xl p-3 border border-gray-200 shadow-sm space-y-2">
+            <div class="flex items-center justify-between border-b pb-2">
+              <h3 class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i> नये कार्ड आवेदन (<span id="pendingCount">0</span>)
+              </h3>
+              <span class="text-[10px] text-gray-400">तुरंत अप्रूवल</span>
+            </div>
+
+            <div id="adminPendingList" class="space-y-2">
+              <!-- Pending Applications rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Approved Members / ID Cards Management -->
+          <div class="bg-white rounded-2xl p-3 border border-green-200 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between border-b border-green-100 pb-2">
+              <h3 class="text-xs font-bold text-green-800 flex items-center gap-1.5">
+                <i data-lucide="badge-check" class="w-4 h-4 text-green-600"></i> सत्यापित सदस्य व पहचान पत्र (<span id="approvedCount">0</span>)
+              </h3>
+              <span class="text-[10px] text-green-600 font-semibold">पूर्ण विवरण</span>
+            </div>
+
+            <div class="relative">
+              <input type="text" id="adminApprovedSearch" oninput="renderAdminApprovedMembers()" placeholder="नाम, जिला, फोन या DL नंबर से खोजें..." class="w-full bg-gray-50 border border-gray-300 rounded-xl pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-green-500">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-2"></i>
+            </div>
+
+            <div id="adminApprovedList" class="space-y-2 max-h-96 overflow-y-auto">
+              <!-- Approved Members rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Live SOS Alerts -->
+          <div class="bg-red-50 rounded-2xl p-3 border border-red-200 shadow-sm space-y-2">
+            <div class="flex items-center justify-between border-b border-red-200 pb-2">
+              <h3 class="text-xs font-bold text-red-800 flex items-center gap-1.5">
+                <i data-lucide="siren" class="w-4 h-4 text-red-600"></i> लाइव इमरजेंसी SOS अलर्ट (<span id="sosCount">0</span>)
+              </h3>
+              <span class="text-[10px] text-red-500">रीयल-टाइम</span>
+            </div>
+            <div id="adminSosList" class="space-y-2">
+              <div class="text-center py-3 text-xs text-gray-500">अभी कोई सक्रिय SOS अलर्ट नहीं है।</div>
+            </div>
+          </div>
+
+          <!-- Developer OTA App Update Publisher -->
+          <div class="bg-blue-50 rounded-2xl p-3 border border-blue-200 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between border-b border-blue-200 pb-2">
+              <h3 class="text-xs font-bold text-blue-900 flex items-center gap-1.5">
+                <i data-lucide="rocket" class="w-4 h-4 text-blue-600"></i> सभी ड्राइवरों को ऐप अपडेट भेजें
+              </h3>
+              <span class="text-[10px] bg-blue-600 text-white px-2 py-0.5 rounded-full font-bold">OTA अपडेट</span>
+            </div>
+            <p class="text-[11px] text-blue-800">
+              यहाँ से नया वर्जन पब्लिश करते ही हर ड्राइवर के फोन में ऐप खोलते ही अपडेट का पॉपअप आ जाएगा।
+            </p>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <label class="text-[10px] font-bold text-gray-700 block mb-0.5">वर्जन कोड (अभी: 5)</label>
+                <input type="number" id="updVersionCode" value="6" class="w-full border rounded-lg p-1.5 bg-white">
+              </div>
+              <div>
+                <label class="text-[10px] font-bold text-gray-700 block mb-0.5">वर्जन नाम</label>
+                <input type="text" id="updVersionName" value="2.3.0" class="w-full border rounded-lg p-1.5 bg-white">
+              </div>
+            </div>
+            <div class="text-xs">
+              <label class="text-[10px] font-bold text-gray-700 block mb-0.5">अपडेट शीर्षक</label>
+              <input type="text" id="updTitle" value="नया ऐप अपडेट उपलब्ध है!" class="w-full border rounded-lg p-1.5 bg-white">
+            </div>
+            <div class="text-xs">
+              <label class="text-[10px] font-bold text-gray-700 block mb-0.5">नए फीचर्स की जानकारी</label>
+              <textarea id="updNotes" rows="2" class="w-full border rounded-lg p-1.5 bg-white" placeholder="जैसे: नए जिले, तेज़ चौपाल और सुधार जोड़े गए हैं।">नए फीचर्स व सुरक्षा सुधार जोड़े गए हैं। कृपया अपडेट करें।</textarea>
+            </div>
+            <div class="text-xs">
+              <label class="text-[10px] font-bold text-gray-700 block mb-0.5">लाइव वेब या नया APK लिंक</label>
+              <input type="url" id="updUrl" value="https://up-driver-union.web.app" placeholder="https://up-driver-union.web.app या APK लिंक" class="w-full border rounded-lg p-1.5 bg-white">
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-gray-700">
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="updIsLiveWeb" checked class="rounded"> बिना APK डाउनलोड (Live Web)
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="updForce" class="rounded"> अनिवार्य अपडेट
+              </label>
+            </div>
+            <button onclick="publishAppUpdateFromAdmin()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-xl text-xs shadow transition">
+              सभी ड्राइवरों के लिए अपडेट जारी करें
+            </button>
+          </div>
+
+          <!-- Change Admin Security PIN Card -->
+          <div class="bg-white rounded-2xl p-3 border border-gray-200 shadow-sm space-y-2">
+            <div class="flex items-center justify-between border-b pb-2">
+              <h3 class="text-xs font-bold text-gray-900 flex items-center gap-1.5">
+                <i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i> अध्यक्ष जी सुरक्षा पिन बदलें
+              </h3>
+              <span class="text-[10px] text-gray-400">सुरक्षा सेटिंग</span>
+            </div>
+            <div class="space-y-2 text-xs">
+              <input type="password" id="oldAdminPin" maxlength="8" placeholder="पुराना पिन लिखें" class="w-full border rounded-lg p-2 bg-gray-50">
+              <div class="grid grid-cols-2 gap-2">
+                <input type="password" id="newAdminPin" maxlength="8" placeholder="नया पिन (कम से कम 4 अंक)" class="w-full border rounded-lg p-2 bg-gray-50">
+                <input type="password" id="confirmAdminPin" maxlength="8" placeholder="नया पिन दोबारा लिखें" class="w-full border rounded-lg p-2 bg-gray-50">
+              </div>
+              <button onclick="changeAdminPinFromPanel()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2 rounded-xl text-xs transition">
+                नया पिन सेव करें
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Bottom Navigation Bar (Inline SVGs so 100% visible immediately on startup) -->
+      <nav class="flex-shrink-0 bg-white border-t border-gray-200 px-2 pt-2 safe-bottom flex justify-around items-center z-40 shadow-[0_-2px_10px_rgba(0,0,0,0.06)] relative">
+        <button onclick="switchTab('chowpal', this)" class="nav-item active flex flex-col items-center text-red-600 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="text-[10px] font-bold mt-0.5">चौपाल</span>
+        </button>
+        <button onclick="switchTab('idcard', this)" class="nav-item flex flex-col items-center text-gray-500 hover:text-red-600 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg>
+          <span class="text-[10px] font-medium mt-0.5">पहचान पत्र</span>
+        </button>
+        <!-- Center Floating SOS Button -->
+        <button onclick="switchTab('sos', this)" class="flex flex-col items-center -mt-5 transition group">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-red-600 to-amber-500 text-white flex items-center justify-center shadow-lg group-hover:scale-105 active:scale-95 transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          </div>
+          <span class="text-[10px] font-bold text-red-600 mt-0.5">SOS मदद</span>
+        </button>
+        <button onclick="switchTab('rules', this)" class="nav-item flex flex-col items-center text-gray-500 hover:text-red-600 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span class="text-[10px] font-medium mt-0.5">नियम/हक</span>
+        </button>
+        <button onclick="switchTab('directory', this)" class="nav-item flex flex-col items-center text-gray-500 hover:text-red-600 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="text-[10px] font-medium mt-0.5">संपर्क सूची</span>
+        </button>
+      </nav>
+
+      <!-- Modal: Driver 1-Time Login / Full Profile Setup -->
+      <div id="driverLoginModal" class="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-3 hidden">
+        <div class="bg-white w-full max-w-sm rounded-2xl p-4 space-y-3 max-h-[92vh] overflow-y-auto shadow-2xl">
+          <div class="flex items-center justify-between border-b pb-2">
+            <div>
+              <h3 class="font-black text-sm text-red-700 flex items-center gap-1.5">
+                <i data-lucide="user-check" class="w-4 h-4"></i> ड्राइवर लॉगिन व पहचान पत्र
+              </h3>
+              <p class="text-[10px] text-gray-500">1 बार जानकारी भरें — हर पोस्ट आपके अपने नाम से जाएगी</p>
+            </div>
+            <button id="closeLoginModalBtn" onclick="closeDriverLoginModal()" class="text-gray-400 hover:text-gray-600">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <!-- Profile Photo Picker -->
+          <div class="flex items-center space-x-3 bg-amber-50 p-2.5 rounded-xl border border-amber-200">
+            <div class="w-14 h-16 bg-white rounded-lg border border-amber-400 overflow-hidden flex items-center justify-center flex-shrink-0">
+              <img id="loginPhotoPreview" src="" class="w-full h-full object-cover hidden">
+              <i id="loginPhotoIcon" data-lucide="camera" class="w-6 h-6 text-amber-600"></i>
+            </div>
+            <div class="flex-1 text-xs">
+              <div class="font-bold text-gray-800">आपकी फोटो (पहचान पत्र के लिए)</div>
+              <label class="mt-1 inline-flex items-center gap-1 bg-amber-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer">
+                <i data-lucide="upload" class="w-3 h-3"></i> फोटो चुनें
+                <input type="file" accept="image/*" class="hidden" onchange="handleLoginPhotoSelect(this)">
+              </label>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div>
+              <label class="block text-gray-700 font-bold mb-1">पूरा नाम *</label>
+              <input type="text" id="loginName" placeholder="जैसे: संदीप कुमार यादव" class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-red-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-gray-700 font-bold mb-1">मोबाइल नंबर *</label>
+              <div class="flex gap-1.5">
+                <input type="tel" id="loginPhone" maxlength="10" placeholder="10 अंकों का नंबर" class="flex-1 border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-red-500 focus:outline-none">
+                <button type="button" onclick="lookupExistingDriver()" class="bg-blue-50 text-blue-700 border border-blue-200 px-2.5 rounded-lg text-[10px] font-bold whitespace-nowrap">
+                  पुराना कार्ड खोजें
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-gray-700 font-bold mb-1">गृह जिला (75 जिलों में से चुनें) *</label>
+              <button type="button" onclick="openDistrictPicker('login')" class="w-full border border-gray-300 rounded-lg p-2 text-left bg-gray-50 flex items-center justify-between">
+                <span id="loginDistrictDisplay" class="font-bold text-gray-800">बलिया</span>
+                <span class="text-[10px] text-red-600 font-bold">बदलें / खोजें ▾</span>
+              </button>
+              <input type="hidden" id="loginDistrictValue" value="बलिया">
+            </div>
+            <div>
+              <label class="block text-gray-700 font-bold mb-1">ड्राइविंग लाइसेंस (DL) नंबर <span class="text-gray-400 font-normal">(वैकल्पिक / Optional)</span></label>
+              <input type="text" id="loginDL" placeholder="यदि हो तो भरें (जैसे: UP60 20210012345)" class="w-full border border-gray-300 rounded-lg p-2 uppercase">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-gray-700 font-bold mb-1">रक्त समूह (Blood)</label>
+                <select id="loginBlood" class="w-full border border-gray-300 rounded-lg p-2 bg-white">
+                  <option value="O +ve">O +ve</option>
+                  <option value="B +ve">B +ve</option>
+                  <option value="A +ve">A +ve</option>
+                  <option value="AB +ve">AB +ve</option>
+                  <option value="O -ve">O -ve</option>
+                  <option value="B -ve">B -ve</option>
+                  <option value="A -ve">A -ve</option>
+                  <option value="अन्य">अन्य</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-gray-700 font-bold mb-1">वाहन का प्रकार</label>
+                <select id="loginVehicle" class="w-full border border-gray-300 rounded-lg p-2 bg-white">
+                  <option value="कमर्शियल ट्रक">कमर्शियल ट्रक</option>
+                  <option value="टैक्सी / कैब">टैक्सी / कैब</option>
+                  <option value="बस">बस</option>
+                  <option value="पिकअप / मैजिक">पिकअप / मैजिक</option>
+                  <option value="ऑटो / ई-रिक्शा">ऑटो / ई-रिक्शा</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="saveDriverLoginProfile()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl text-xs shadow transition">
+            लॉगिन करें व सेव करें
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal: Searchable 75 UP Districts Picker -->
+      <div id="districtPickerModal" class="fixed inset-0 bg-black/70 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-2xl p-4 space-y-3 h-[75vh] flex flex-col">
+          <div class="flex items-center justify-between border-b pb-2">
+            <h3 class="font-bold text-sm text-gray-900 flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-red-600"></i> उत्तर प्रदेश के 75 जिले चुनें
+            </h3>
+            <button onclick="closeDistrictPicker()" class="text-gray-400 hover:text-gray-600">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <div class="relative">
+            <input type="text" id="districtPickerSearch" oninput="renderDistrictPickerList()" placeholder="जिले का नाम लिखें (जैसे: Ballia, लखनऊ, Agra)..." class="w-full bg-gray-50 border border-gray-300 rounded-xl pl-9 pr-3 py-2 text-xs focus:ring-2 focus:ring-red-500 focus:outline-none">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-2.5"></i>
+          </div>
+          <div id="districtPickerList" class="flex-1 overflow-y-auto space-y-1.5 pr-1">
+            <!-- 75 Districts rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal: Admin PIN Authentication -->
+      <div id="adminAuthModal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-xs rounded-2xl p-4 space-y-3 text-center">
+          <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto">
+            <i data-lucide="lock" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-sm text-gray-900">अध्यक्ष जी सुरक्षा पिन</h3>
+          <p class="text-xs text-gray-500">एडमिन पैनल खोलने के लिए अध्यक्ष जी का गुप्त पिन दर्ज करें।</p>
+          <input type="password" id="adminPinInput" maxlength="8" placeholder="सुरक्षा पिन दर्ज करें" class="w-full text-center tracking-widest text-lg font-bold border rounded-lg p-2 focus:ring-2 focus:ring-amber-500">
+          <div class="flex space-x-2 pt-2">
+            <button onclick="closeAdminAuthModal()" class="flex-1 bg-gray-200 text-gray-800 text-xs py-2 rounded-xl font-bold">रद्द करें</button>
+            <button onclick="verifyAdminPin()" class="flex-1 bg-amber-600 text-white text-xs py-2 rounded-xl font-bold">लॉगिन</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal: Create Post / Share Information -->
+      <div id="createPostModal" class="fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-2xl p-4 space-y-3 max-h-[90vh] overflow-y-auto">
+          <div class="flex items-center justify-between border-b pb-2">
+            <h3 class="font-bold text-sm text-gray-900 flex items-center gap-1.5">
+              <i data-lucide="edit-3" class="w-4 h-4 text-red-600"></i> जानकारी शेयर करें
+            </h3>
+            <button onclick="closeCreatePostModal()" class="text-gray-400 hover:text-gray-600">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <div class="bg-green-50 border border-green-200 rounded-xl px-3 py-1.5 text-[11px] flex items-center justify-between">
+            <span class="text-green-800">पोस्ट कर्ता: <b id="postAuthorPreview">--</b></span>
+            <button type="button" onclick="closeCreatePostModal(); openDriverLoginModal();" class="text-red-600 font-bold underline text-[10px]">बदलें</button>
+          </div>
+
+          <div>
+            <label class="text-[11px] font-bold text-gray-600 block mb-1">श्रेणी (Category)</label>
+            <select id="postCategorySelect" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 text-xs">
+              <option value="जाम / ट्रैफिक अलर्ट">⚠️ जाम / ट्रैफिक अलर्ट</option>
+              <option value="आरटीओ चेकिंग">👮 आरटीओ / पुलिस चेकिंग</option>
+              <option value="सड़क दुर्घटना / मदद">🚨 सड़क दुर्घटना / आपातकालीन मदद</option>
+              <option value="यूनियन सूचना">📢 यूनियन सूचना</option>
+              <option value="रास्ता / मौसम">🌧️ रास्ता व मौसम का हाल</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-[11px] font-bold text-gray-600 block mb-1">जिला चुनें (75 जिले)</label>
+            <button type="button" onclick="openDistrictPicker('post')" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 text-xs text-left flex items-center justify-between">
+              <span id="postDistrictDisplay" class="font-bold text-gray-800">बलिया</span>
+              <span class="text-[10px] text-red-600 font-bold">खोजें / बदलें ▾</span>
+            </button>
+            <input type="hidden" id="postDistrictValue" value="बलिया">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-bold text-gray-600">संदेश लिखें</label>
+              <button type="button" onclick="voiceTypeMessage()" class="text-[10px] text-red-600 font-bold flex items-center gap-1">
+                <i data-lucide="mic" class="w-3 h-3"></i> उदाहरण भरें
+              </button>
+            </div>
+            <textarea id="postContentInput" rows="3" placeholder="यहाँ बताएं सड़क पर क्या स्थिति है..." class="w-full bg-gray-50 border border-gray-300 rounded-xl p-3 text-xs"></textarea>
+          </div>
+
+          <button onclick="submitNewPost()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl text-xs shadow transition">
+            पोस्ट शेयर करें
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal: Auto App Update Popup -->
+      <div id="updateAppModal" class="fixed inset-0 bg-black/75 z-[70] flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-xs rounded-3xl p-5 text-center space-y-3 shadow-2xl border-2 border-blue-600">
+          <div class="w-14 h-14 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto">
+            <i data-lucide="sparkles" class="w-8 h-8"></i>
+          </div>
+          <span id="updateVersionBadge" class="inline-block bg-blue-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">v2.1.0</span>
+          <h3 id="updateModalTitle" class="text-base font-black text-gray-900">नया ऐप अपडेट उपलब्ध है!</h3>
+          <p id="updateModalNotes" class="text-xs text-gray-600 leading-relaxed">नए फीचर्स और सुधार जोड़े गए हैं।</p>
+          <div class="flex space-x-2 pt-2">
+            <button id="updateLaterBtn" onclick="dismissUpdateModal()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2.5 rounded-xl text-xs">
+              बाद में
+            </button>
+            <button onclick="applyAppUpdateNow()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs shadow">
+              अभी अपडेट करें
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal: SOS Trigger Confirmation Alert -->
+      <div id="sosAlertModal" class="fixed inset-0 bg-red-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl p-5 text-center max-w-xs w-full shadow-2xl border-4 border-red-600 animate-bounce">
+          <div class="w-16 h-16 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="alert-octagon" class="w-10 h-10"></i>
+          </div>
+          <h3 class="text-base font-black text-gray-900">🚨 इमरजेंसी अलर्ट भेजा जा रहा है!</h3>
+          <p class="text-xs text-gray-600 mt-1">
+            आपकी जानकारी और लोकेशन बलिया यूनियन ऑफिस (मो. 8827749445) को भेजी जा रही है।
+          </p>
+          <div class="my-3 py-2 bg-red-50 rounded-xl border border-red-200">
+            <span class="text-xs font-bold text-red-700" id="sosCountdown">ऑटो कॉल: 5 सेकंड में...</span>
+          </div>
+          <div class="flex space-x-2">
+            <button onclick="cancelSOSAlert()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 rounded-xl text-xs">
+              रद्द करें
+            </button>
+            <a href="tel:8827749445" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded-xl text-xs flex items-center justify-center">
+              तुरंत कॉल करें
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- End App Container -->
+
+    <div class="hidden sm:flex items-center space-x-3 mt-4 text-xs text-gray-500">
+      <span>📱 मोबाइल व्यू</span>
+      <span class="text-gray-300">•</span>
+      <a href="privacy-policy.html" target="_blank" class="text-red-600 underline">प्ले स्टोर प्राइवेसी पॉलिसी</a>
+    </div>
+
+  </div>
+
+  <script>
+    window.safeCreateIcons = function () {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (e) {}
+    };
+
+    // Global App State
+    let posts = [];
+    let pendingApplications = [];
+    let approvedMembers = [];
+    let currentFilterDistrict = 'all';
+    let isAdminLoggedIn = false;
+    let districtPickerMode = 'filter'; // 'filter' | 'post' | 'login'
+    let pendingLoginPhotoBase64 = '';
+    let latestUpdateConfig = null;
+    let updateDismissed = false;
+    let unsubMyMembership = null;
+
+    const fullDirectoryList = window.buildFullDistrictDirectory();
+
+    window.addEventListener('load', () => safeCreateIcons());
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCloudStatusBadge();
+
+      // 1. Subscribe to real-time posts across all phones FIRST so nothing blocks sync
+      try {
+        window.cloudBackend.subscribePosts((livePosts) => {
+          posts = livePosts;
+          renderPosts(currentFilterDistrict);
+        });
+        // Backup explicit server fetch for mobile 4G/5G WebView reliability
+        window.cloudBackend.fetchPostsOnce().then((serverPosts) => {
+          if (serverPosts && serverPosts.length > 0 && posts.length === 0) {
+            posts = serverPosts;
+            renderPosts(currentFilterDistrict);
+          }
+        }).catch(() => {});
+      } catch (e) { console.error(e); }
+
+      // 2. Subscribe to real-time driver applications, approved members, SOS, updates & PIN
+      try {
+        window.cloudBackend.subscribeApplications((liveApps) => {
+          pendingApplications = liveApps;
+          renderAdminPending();
+        });
+        window.cloudBackend.subscribeApprovedMembers((liveMembers) => {
+          approvedMembers = liveMembers;
+          renderAdminApprovedMembers();
+        });
+        window.cloudBackend.subscribeSOS((liveAlerts) => {
+          renderAdminSOS(liveAlerts);
+        });
+        window.cloudBackend.subscribeAppUpdate((upd) => {
+          latestUpdateConfig = upd;
+          if (!upd || updateDismissed) return;
+          const appliedLive = Number(localStorage.getItem('UP_DRIVER_APPLIED_LIVE_VERSION') || 0);
+          const onLiveHost = upd.isLiveWebUpdate && upd.updateUrl && window.location.href.startsWith(upd.updateUrl);
+          if (onLiveHost && appliedLive >= Number(upd.versionCode)) return;
+          if (Number(upd.versionCode) > Number(window.APP_VERSION_CODE)) {
+            showUpdateModal(upd);
+          }
+        });
+        window.cloudBackend.subscribeAdminPin();
+      } catch (e) { console.error(e); }
+
+      // 3. Load Driver UI & Directory
+      try { loadCurrentDriverUI(); } catch (e) { console.error(e); }
+      try {
+        const current = window.cloudBackend.getCurrentDriver();
+        if (!current || !current.name) {
+          openDriverLoginModal(true);
+        } else {
+          attachMyMembershipListener(current.phone);
+        }
+      } catch (e) { console.error(e); }
+
+      try { renderDirectory(''); } catch (e) { console.error(e); }
+      safeCreateIcons();
+      setTimeout(safeCreateIcons, 600);
+      setTimeout(safeCreateIcons, 1800);
+    });
+
+    function updateCloudStatusBadge() {
+      const badge = document.getElementById('cloudStatusBadge');
+      if (!badge) return;
+      if (window.cloudBackend && window.cloudBackend.isCloudConnected) {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-green-400 animate-ping inline-block mr-1"></span> लाइव क्लाउड (सभी मोबाइल जुड़े हैं)`;
+        badge.className = "flex items-center space-x-1 text-green-300 font-semibold text-[10px]";
+      } else {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 inline-block mr-1"></span> ऑफलाइन डेमो`;
+        badge.className = "flex items-center space-x-1 text-amber-300 font-semibold text-[10px]";
+      }
+    }
+
+    // ================= DRIVER LOGIN & PROFILE UI =================
+    function loadCurrentDriverUI() {
+      const driver = window.cloudBackend.getCurrentDriver();
+      const badge = document.getElementById('headerDriverBadge');
+      const avatar = document.getElementById('composerAvatar');
+      const postAuthorPreview = document.getElementById('postAuthorPreview');
+
+      if (driver && driver.name) {
+        if (badge) {
+          badge.innerHTML = `<i data-lucide="user-check" class="w-3 h-3"></i> ${driver.name} (${driver.district})`;
+          badge.className = "inline-flex items-center gap-1 bg-green-50 text-green-800 border border-green-300 px-2 py-0.5 rounded-full";
+        }
+        if (avatar) {
+          if (driver.photo) {
+            avatar.innerHTML = `<img src="${driver.photo}" class="w-full h-full object-cover">`;
+          } else {
+            avatar.innerText = driver.name.charAt(0);
+          }
+        }
+        if (postAuthorPreview) postAuthorPreview.innerText = `${driver.name} (${driver.district})`;
+
+        // Update ID card
+        document.getElementById('cardName').innerText = driver.name;
+        document.getElementById('cardMemberNo').innerText = driver.memberNo || '--';
+        document.getElementById('cardBlood').innerText = driver.blood || '--';
+        document.getElementById('cardDL').innerText = driver.dl || '--';
+        document.getElementById('cardDistrict').innerText = `${driver.district} (उ० प्र०)`;
+
+        const statusBadge = document.getElementById('cardStatusBadge');
+        if (statusBadge) {
+          if (driver.status === 'approved') {
+            statusBadge.innerText = 'सत्यापित';
+            statusBadge.className = 'absolute bottom-0 inset-x-0 bg-green-600 text-white text-[8px] text-center font-bold py-0.5';
+          } else if (driver.status === 'revoked') {
+            statusBadge.innerText = 'रद्द';
+            statusBadge.className = 'absolute bottom-0 inset-x-0 bg-red-600 text-white text-[8px] text-center font-bold py-0.5';
+          } else {
+            statusBadge.innerText = 'लंबित';
+            statusBadge.className = 'absolute bottom-0 inset-x-0 bg-amber-600 text-white text-[8px] text-center font-bold py-0.5';
+          }
+        }
+
+        const photoImg = document.getElementById('cardPhotoImg');
+        const photoPlaceholder = document.getElementById('cardPhotoPlaceholder');
+        if (driver.photo) {
+          photoImg.src = driver.photo;
+          photoImg.classList.remove('hidden');
+          photoPlaceholder.classList.add('hidden');
+        } else {
+          photoImg.classList.add('hidden');
+          photoPlaceholder.classList.remove('hidden');
+        }
+
+        // Default Post District to driver's district
+        document.getElementById('postDistrictValue').value = driver.district;
+        document.getElementById('postDistrictDisplay').innerText = driver.district;
+
+        generateQRCode(driver);
+      } else {
+        if (badge) {
+          badge.innerHTML = `<i data-lucide="user-plus" class="w-3 h-3"></i> लॉगिन करें (जरूरी)`;
+          badge.className = "inline-flex items-center gap-1 bg-red-50 text-red-700 border border-red-200 px-2 py-0.5 rounded-full";
+        }
+        generateQRCode(null);
+      }
+      safeCreateIcons();
+    }
+
+    function openDriverLoginModal(isForced = false) {
+      const driver = window.cloudBackend.getCurrentDriver();
+      const closeBtn = document.getElementById('closeLoginModalBtn');
+      if (closeBtn) {
+        closeBtn.classList.toggle('hidden', isForced && (!driver || !driver.name));
+      }
+
+      if (driver) {
+        document.getElementById('loginName').value = driver.name || '';
+        document.getElementById('loginPhone').value = driver.phone || '';
+        document.getElementById('loginDL').value = driver.dl || '';
+        document.getElementById('loginBlood').value = driver.blood || 'O +ve';
+        document.getElementById('loginVehicle').value = driver.vehicleType || 'कमर्शियल ट्रक';
+        document.getElementById('loginDistrictValue').value = driver.district || 'बलिया';
+        document.getElementById('loginDistrictDisplay').innerText = driver.district || 'बलिया';
+        pendingLoginPhotoBase64 = driver.photo || '';
+        if (driver.photo) {
+          document.getElementById('loginPhotoPreview').src = driver.photo;
+          document.getElementById('loginPhotoPreview').classList.remove('hidden');
+          document.getElementById('loginPhotoIcon').classList.add('hidden');
+        }
+      }
+      document.getElementById('driverLoginModal').classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function closeDriverLoginModal() {
+      const driver = window.cloudBackend.getCurrentDriver();
+      if (!driver || !driver.name) {
+        alert("कृपया पहले अपना नाम, मोबाइल और जिला भरकर लॉगिन करें।");
+        return;
+      }
+      document.getElementById('driverLoginModal').classList.add('hidden');
+    }
+
+    async function lookupExistingDriver() {
+      const phone = document.getElementById('loginPhone').value.trim();
+      if (phone.length < 10) return alert("कृपया पूरा 10 अंकों का मोबाइल नंबर लिखें।");
+      const found = await window.cloudBackend.fetchDriverByPhone(phone);
+      if (found) {
+        document.getElementById('loginName').value = found.name || '';
+        document.getElementById('loginDL').value = found.dl || '';
+        document.getElementById('loginBlood').value = found.blood || 'O +ve';
+        document.getElementById('loginVehicle').value = found.vehicleType || 'कमर्शियल ट्रक';
+        document.getElementById('loginDistrictValue').value = found.district || 'बलिया';
+        document.getElementById('loginDistrictDisplay').innerText = found.district || 'बलिया';
+        if (found.photo) {
+          pendingLoginPhotoBase64 = found.photo;
+          document.getElementById('loginPhotoPreview').src = found.photo;
+          document.getElementById('loginPhotoPreview').classList.remove('hidden');
+          document.getElementById('loginPhotoIcon').classList.add('hidden');
+        }
+        alert(`स्वागत है ${found.name} जी! आपकी प्रोफाइल मिल गई। अब 'लॉगिन करें व सेव करें' दबाएं।`);
+      } else {
+        alert("इस नंबर से कोई पुराना रिकॉर्ड नहीं मिला। कृपया नीचे जानकारी भरकर नया लॉगिन करें।");
+      }
+    }
+
+    // Compress uploaded image cleanly using Canvas (safe for Firestore & localStorage)
+    function compressImageFile(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const maxSize = 320;
+          let width = img.width;
+          let height = img.height;
+          if (width > height && width > maxSize) {
+            height = Math.round((height * maxSize) / width);
+            width = maxSize;
+          } else if (height > maxSize) {
+            width = Math.round((width * maxSize) / height);
+            height = maxSize;
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          callback(canvas.toDataURL('image/jpeg', 0.72));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleLoginPhotoSelect(input) {
+      if (input.files && input.files[0]) {
+        compressImageFile(input.files[0], (base64) => {
+          pendingLoginPhotoBase64 = base64;
+          document.getElementById('loginPhotoPreview').src = base64;
+          document.getElementById('loginPhotoPreview').classList.remove('hidden');
+          document.getElementById('loginPhotoIcon').classList.add('hidden');
+        });
+      }
+    }
+
+    async function handleIDCardPhotoUpload(input) {
+      const driver = window.cloudBackend.getCurrentDriver();
+      if (!driver || !driver.name) {
+        alert("फोटो जोड़ने से पहले कृपया अपनी जानकारी (नाम व नंबर) भरकर लॉगिन करें।");
+        openDriverLoginModal(true);
+        return;
+      }
+      if (input.files && input.files[0]) {
+        compressImageFile(input.files[0], async (base64) => {
+          driver.photo = base64;
+          await window.cloudBackend.saveCurrentDriver(driver);
+          loadCurrentDriverUI();
+          alert("आपकी फोटो पहचान पत्र में सफलतापूर्वक जुड़ गई है!");
+        });
+      }
+    }
+
+    async function saveDriverLoginProfile() {
+      const name = document.getElementById('loginName').value.trim();
+      const phone = document.getElementById('loginPhone').value.trim();
+      const dl = document.getElementById('loginDL').value.trim();
+      const blood = document.getElementById('loginBlood').value;
+      const district = document.getElementById('loginDistrictValue').value;
+      const vehicleType = document.getElementById('loginVehicle').value;
+
+      if (!name || phone.length < 10) {
+        alert("कृपया अपना पूरा नाम और 10 अंकों का मोबाइल नंबर अवश्य भरें!");
+        return;
+      }
+
+      const prev = window.cloudBackend.getCurrentDriver();
+      const isNewUser = !prev || prev.phone !== phone;
+
+      const saved = await window.cloudBackend.saveCurrentDriver({
+        name,
+        phone,
+        dl,
+        blood,
+        district,
+        vehicleType,
+        photo: pendingLoginPhotoBase64 || (prev ? prev.photo : ''),
+        memberNo: prev && prev.phone === phone ? prev.memberNo : undefined,
+        status: prev && prev.phone === phone ? prev.status : 'pending'
+      });
+
+      if (isNewUser) {
+        await window.cloudBackend.registerDriver(saved);
+      }
+
+      attachMyMembershipListener(saved.phone);
+      document.getElementById('driverLoginModal').classList.add('hidden');
+      loadCurrentDriverUI();
+      renderPosts(currentFilterDistrict);
+      alert(`स्वागत है ${saved.name} जी! अब आपकी हर पोस्ट आपके अपने नाम से जाएगी और पहचान पत्र तैयार है।`);
+    }
+
+    function attachMyMembershipListener(phone) {
+      if (!phone) return;
+      if (unsubMyMembership) unsubMyMembership();
+      unsubMyMembership = window.cloudBackend.subscribeMyMembership(phone, (res) => {
+        const driver = window.cloudBackend.getCurrentDriver();
+        if (!driver || driver.phone !== phone) return;
+
+        if (res.exists && res.data) {
+          driver.status = 'approved';
+          driver.memberNo = res.data.memberNo || res.data.id || driver.memberNo;
+          localStorage.setItem(window.cloudBackend.profileKey, JSON.stringify(driver));
+          loadCurrentDriverUI();
+        } else if (!res.exists && driver.status === 'approved') {
+          driver.status = 'revoked';
+          driver.memberNo = '--';
+          localStorage.setItem(window.cloudBackend.profileKey, JSON.stringify(driver));
+          loadCurrentDriverUI();
+        }
+      });
+    }
+
+    // ================= 75 DISTRICTS SEARCHABLE PICKER =================
+    function openDistrictPicker(mode) {
+      districtPickerMode = mode;
+      document.getElementById('districtPickerSearch').value = '';
+      renderDistrictPickerList();
+      document.getElementById('districtPickerModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('districtPickerSearch').focus(), 100);
+    }
+
+    function closeDistrictPicker() {
+      document.getElementById('districtPickerModal').classList.add('hidden');
+    }
+
+    function renderDistrictPickerList() {
+      const q = document.getElementById('districtPickerSearch').value;
+      const container = document.getElementById('districtPickerList');
+      const matches = window.filterDistrictList(q);
+
+      container.innerHTML = '';
+      if (districtPickerMode === 'filter' && !q.trim()) {
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'w-full text-left px-3 py-2.5 rounded-xl bg-red-50 text-red-700 font-bold text-xs border border-red-200 flex justify-between items-center';
+        allBtn.innerHTML = `<span>सभी 75 जिले (पूरा उत्तर प्रदेश)</span><span>✓</span>`;
+        allBtn.onclick = () => selectDistrictFromPicker('all');
+        container.appendChild(allBtn);
+      }
+
+      if (matches.length === 0) {
+        container.innerHTML = `<div class="text-center text-xs text-gray-500 py-6">कोई जिला नहीं मिला। सही नाम लिखें (जैसे: Ballia, Lucknow, Agra)</div>`;
+        return;
+      }
+
+      matches.forEach((d) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-3 py-2 rounded-xl bg-gray-50 hover:bg-amber-50 border border-gray-200 text-xs flex items-center justify-between';
+        btn.innerHTML = `<span class="font-bold text-gray-900">${d.hi}</span><span class="text-[10px] text-gray-400 uppercase">${d.en.split(' ')[0]}</span>`;
+        btn.onclick = () => selectDistrictFromPicker(d.hi);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectDistrictFromPicker(districtName) {
+      if (districtPickerMode === 'filter') {
+        if (districtName === 'all') {
+          document.getElementById('pill-selected').classList.add('hidden');
+          filterPosts('all', document.getElementById('pill-all'));
+        } else {
+          const customPill = document.getElementById('pill-selected');
+          customPill.innerText = districtName;
+          customPill.classList.remove('hidden');
+          customPill.onclick = () => filterPosts(districtName, customPill);
+          filterPosts(districtName, customPill);
+        }
+      } else if (districtPickerMode === 'post') {
+        document.getElementById('postDistrictValue').value = districtName;
+        document.getElementById('postDistrictDisplay').innerText = districtName;
+      } else if (districtPickerMode === 'login') {
+        document.getElementById('loginDistrictValue').value = districtName;
+        document.getElementById('loginDistrictDisplay').innerText = districtName;
+      }
+      closeDistrictPicker();
+    }
+
+    // ================= NAVIGATION & TABS =================
+    function switchTab(tabId, el) {
+      const tabs = ['chowpal', 'idcard', 'sos', 'rules', 'directory', 'admin'];
+      tabs.forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        if (sec) sec.classList.add('hidden');
+      });
+
+      const activeTab = document.getElementById(`tab-${tabId}`);
+      if (activeTab) activeTab.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('text-red-600', 'font-bold');
+        item.classList.add('text-gray-500');
+      });
+
+      if (el && el.classList.contains('nav-item')) {
+        el.classList.add('text-red-600', 'font-bold');
+        el.classList.remove('text-gray-500');
+      }
+
+      const mainEl = document.getElementById('mainContent');
+      if (mainEl) mainEl.scrollTop = 0;
+      safeCreateIcons();
+    }
+
+    // ================= POSTS FEED + OWNER/ADMIN DELETE =================
+    function canUserDeletePost(post) {
+      if (isAdminLoggedIn) return true;
+      const driver = window.cloudBackend.getCurrentDriver();
+      const myDeviceId = window.cloudBackend.getDeviceId();
+      const matchPhone = driver && driver.phone && post.authorPhone && post.authorPhone === driver.phone;
+      const matchDevice = post.authorDeviceId && post.authorDeviceId === myDeviceId;
+      return Boolean(matchPhone || matchDevice);
+    }
+
+    function renderPosts(filteredDistrict = 'all') {
+      const container = document.getElementById('feedList');
+      container.innerHTML = '';
+      const filtered = filteredDistrict === 'all' ? posts : posts.filter(p => p.district === filteredDistrict);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 text-center text-gray-500 border border-gray-200">
+            <i data-lucide="info" class="w-8 h-8 mx-auto text-gray-400 mb-1"></i>
+            <p class="text-xs font-semibold">इस जिले (${filteredDistrict}) में अभी कोई पोस्ट नहीं है।</p>
+            <p class="text-[11px] text-gray-400">आप पहले व्यक्ति बनें जो यहाँ जानकारी शेयर करें!</p>
+          </div>
+        `;
+        safeCreateIcons();
+        return;
+      }
+
+      filtered.forEach(p => {
+        const allowDelete = canUserDeletePost(p);
+        const postCard = document.createElement('div');
+        postCard.className = "bg-white rounded-2xl p-3 shadow-sm border border-gray-200 space-y-2";
+        postCard.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <div class="w-8 h-8 rounded-full bg-red-100 text-red-700 flex items-center justify-center font-bold text-xs">
+                ${(p.author || 'ड').charAt(0)}
+              </div>
+              <div>
+                <div class="flex items-center space-x-1.5">
+                  <span class="font-bold text-xs text-gray-900">${p.author || 'ड्राइवर साथी'}</span>
+                  <span class="text-[9px] bg-green-100 text-green-800 px-1.5 py-0.2 rounded font-semibold">${p.badge || 'सदस्य'}</span>
+                </div>
+                <div class="text-[10px] text-gray-400">${p.district} • ${p.time}</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${p.categoryColor || 'bg-amber-100 text-amber-800'}">
+              ${p.category}
+            </span>
+          </div>
+          <p class="text-xs text-gray-800 leading-relaxed whitespace-pre-line">${p.content}</p>
+          ${p.hasAudio ? `
+            <div class="bg-amber-50 rounded-xl p-2 flex items-center justify-between border border-amber-200">
+              <div class="flex items-center space-x-2">
+                <button onclick="playVoiceNote()" class="w-7 h-7 rounded-full bg-amber-600 text-white flex items-center justify-center">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                </button>
+                <div class="text-[11px] font-semibold text-gray-700">ड्राइवर वॉइस संदेश (0:24)</div>
+              </div>
+              <span class="text-[10px] text-amber-700 font-bold">सुनें</span>
+            </div>
+          ` : ''}
+          <div class="flex items-center justify-between pt-2 border-t border-gray-100 text-xs text-gray-500">
+            <button onclick="likePost('${p.id}', this)" class="flex items-center space-x-1 hover:text-red-600 transition">
+              <i data-lucide="thumbs-up" class="w-4 h-4"></i>
+              <span class="like-count font-semibold">${p.likes || 0}</span>
+            </button>
+            <button onclick="sharePostWhatsApp('${p.id}')" class="flex items-center space-x-1 hover:text-green-600 text-green-700 font-semibold transition">
+              <i data-lucide="share-2" class="w-4 h-4"></i>
+              <span>शेयर</span>
+            </button>
+            ${allowDelete ? `
+              <button onclick="deletePostHandler('${p.id}')" class="flex items-center space-x-1 text-red-600 hover:bg-red-50 px-2 py-0.5 rounded-lg font-bold transition">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>हटाएं</span>
+              </button>
+            ` : `<span class="text-[10px] text-gray-300">सत्यापित</span>`}
+          </div>
+        `;
+        container.appendChild(postCard);
+      });
+      safeCreateIcons();
+    }
+
+    async function deletePostHandler(postId) {
+      if (!confirm("क्या आप वाकई इस सूचना/मैसेज को हटाना चाहते हैं?")) return;
+      try {
+        await window.cloudBackend.deletePost(postId, isAdminLoggedIn);
+        if (!window.cloudBackend.isCloudConnected) {
+          posts = window.cloudBackend.getData().posts || [];
+          renderPosts(currentFilterDistrict);
+        }
+      } catch (err) {
+        if (err.message === 'PERMISSION_DENIED') {
+          alert("आप केवल अपनी भेजी हुई सूचना ही हटा सकते हैं (या अध्यक्ष जी हटा सकते हैं)।");
+        } else {
+          alert("मैसेज हटाने में समस्या आई, कृपया इंटरनेट चेक करें।");
+        }
+      }
+    }
+
+    async function likePost(id, btn) {
+      const post = posts.find(p => String(p.id) === String(id));
+      if (post) {
+        post.likes = (post.likes || 0) + 1;
+        const countSpan = btn.querySelector('.like-count');
+        if (countSpan) countSpan.innerText = post.likes;
+        btn.classList.add('text-red-600');
+        try {
+          await window.cloudBackend.likePost(id);
+        } catch (e) {
+          console.error(e);
+        }
+      }
+    }
+
+    function sharePostWhatsApp(id) {
+      const post = posts.find(p => String(p.id) === String(id));
+      if (!post) return;
+      const url = `https://api.whatsapp.com/send?text=${encodeURIComponent('!! ड्राइवर वेलफेयर एसोसिएशन अपडेट !!\n' + post.content + '\n\n- ' + post.author + ' (' + post.district + ')')}`;
+      window.open(url, '_blank');
+    }
+
+    function playVoiceNote() {
+      speakText("साथियों, आगे सड़क पर बहुत भारी जाम है। कोई भी भाई इस रास्ते न आएं, दाहिने मुड़कर निकल जाएं। धन्यवाद!");
+    }
+
+    function filterPosts(dist, btn) {
+      currentFilterDistrict = dist;
+      document.querySelectorAll('.district-pill').forEach(b => {
+        b.className = "district-pill bg-white text-gray-700 border border-gray-300 text-xs font-medium px-3 py-1.5 rounded-full whitespace-nowrap hover:bg-gray-100 flex-shrink-0";
+        if (b.id === 'pill-selected' && dist === 'all') {
+          b.classList.add('hidden');
+        }
+      });
+      if (btn) {
+        btn.className = "district-pill active bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full whitespace-nowrap shadow-sm flex-shrink-0";
+      }
+      renderPosts(dist);
+    }
+
+    // ================= 75-DISTRICT CONTACT DIRECTORY (FIXED SEARCH) =================
+    function renderDirectory(query = '') {
+      const container = document.getElementById('directoryList');
+      container.innerHTML = '';
+      const q = (query || '').trim().toLowerCase();
+
+      const filtered = q
+        ? fullDirectoryList.filter(l => l.searchKey.includes(q))
+        : fullDirectoryList;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-xl p-5 text-center text-xs text-gray-500 border">कोई जिला नहीं मिला। कृपया सही नाम लिखें (जैसे: Ballia, Lucknow, बलिया)।</div>`;
+        return;
+      }
+
+      filtered.forEach(leader => {
+        const item = document.createElement('div');
+        item.className = "bg-white rounded-xl p-3 border border-gray-200 shadow-sm flex items-center justify-between";
+        item.innerHTML = `
+          <div class="pr-2">
+            <div class="flex items-center space-x-1.5">
+              <span class="text-xs font-bold text-gray-900">${leader.name}</span>
+              <span class="text-[9px] bg-red-100 text-red-800 font-bold px-1.5 py-0.2 rounded">${leader.district}</span>
+            </div>
+            <div class="text-[11px] text-gray-600 font-medium">${leader.role}</div>
+            <div class="text-[10px] text-gray-400 truncate max-w-[205px]">${leader.address}</div>
+          </div>
+          <div class="flex items-center space-x-1.5 flex-shrink-0">
+            <a href="https://wa.me/91${leader.phone}?text=${encodeURIComponent('नमस्ते ' + leader.name + ' जी (' + leader.district + '), मैं उत्तर प्रदेश ड्राइवर वेलफेयर एसोसिएशन का सदस्य हूँ।')}" target="_blank" class="w-8 h-8 rounded-full bg-green-100 text-green-700 flex items-center justify-center">
+              <i data-lucide="message-square" class="w-4 h-4"></i>
+            </a>
+            <a href="tel:${leader.phone}" class="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+            </a>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+      safeCreateIcons();
+    }
+
+    function searchDirectory() {
+      const input = document.getElementById('directorySearchInput');
+      renderDirectory(input ? input.value : '');
+    }
+
+    function clearDirectorySearch() {
+      const input = document.getElementById('directorySearchInput');
+      if (input) input.value = '';
+      renderDirectory('');
+    }
+
+    function generateQRCode(driver) {
+      const qrEl = document.getElementById("qrcode");
+      qrEl.innerHTML = '';
+      const qrData = driver
+        ? `UP-DRIVER|ID:${driver.memberNo}|NAME:${driver.name}|PHONE:${driver.phone}|DL:${driver.dl}|DIST:${driver.district}`
+        : `https://updriverwelfare.org`;
+      new QRCode(qrEl, {
+        text: qrData,
+        width: 58,
+        height: 58,
+        colorDark: "#991b1b",
+        colorLight: "#ffffff"
+      });
+    }
+
+    // ================= ADMIN PANEL & DEVELOPER UPDATE =================
+    function openAdminAuthModal() {
+      if (isAdminLoggedIn) {
+        switchTab('admin');
+        renderAdminPending();
+        renderAdminApprovedMembers();
+        return;
+      }
+      document.getElementById('adminAuthModal').classList.remove('hidden');
+    }
+    function closeAdminAuthModal() {
+      document.getElementById('adminAuthModal').classList.add('hidden');
+    }
+    function verifyAdminPin() {
+      const pin = document.getElementById('adminPinInput').value;
+      if (window.cloudBackend.verifyAdminPin(pin)) {
+        isAdminLoggedIn = true;
+        document.getElementById('adminPinInput').value = '';
+        document.getElementById('adminActiveBanner').classList.remove('hidden');
+        document.getElementById('adminLockBtn').innerHTML = `<svg class="w-4 h-4 text-green-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`;
+        closeAdminAuthModal();
+        switchTab('admin');
+        renderAdminPending();
+        renderAdminApprovedMembers();
+        renderPosts(currentFilterDistrict);
+      } else {
+        alert("गलत पिन! केवल यूनियन अध्यक्ष व अधिकृत पदाधिकारियों के लिए।");
+      }
+    }
+
+    async function changeAdminPinFromPanel() {
+      const oldPin = document.getElementById('oldAdminPin').value.trim();
+      const newPin = document.getElementById('newAdminPin').value.trim();
+      const confirmPin = document.getElementById('confirmAdminPin').value.trim();
+
+      if (!oldPin || !newPin || !confirmPin) {
+        alert("कृपया पुराना पिन और नया पिन दोनों भरें!");
+        return;
+      }
+      if (newPin !== confirmPin) {
+        alert("नया पिन और कन्फर्म पिन मेल नहीं खा रहे हैं!");
+        return;
+      }
+
+      try {
+        await window.cloudBackend.changeAdminPin(oldPin, newPin);
+        document.getElementById('oldAdminPin').value = '';
+        document.getElementById('newAdminPin').value = '';
+        document.getElementById('confirmAdminPin').value = '';
+        alert("अध्यक्ष जी का सुरक्षा पिन सफलतापूर्वक बदल दिया गया है! अब नए पिन से ही एडमिन पैनल खुलेगा।");
+      } catch (err) {
+        if (err.message === 'INVALID_OLD_PIN') {
+          alert("पुराना पिन गलत है! कृपया सही पुराना पिन डालें।");
+        } else if (err.message === 'WEAK_PIN') {
+          alert("नया पिन कम से कम 4 अंकों का होना चाहिए।");
+        } else {
+          alert("पिन बदलने में समस्या आई, कृपया इंटरनेट चेक करें।");
+        }
+      }
+    }
+
+    async function manualCheckForUpdates() {
+      const upd = await window.cloudBackend.fetchLatestAppUpdate();
+      if (upd && Number(upd.versionCode) > Number(window.APP_VERSION_CODE)) {
+        latestUpdateConfig = upd;
+        showUpdateModal(upd);
+      } else {
+        alert(`आप पहले से ही सबसे नया वर्जन (v${window.APP_VERSION}) उपयोग कर रहे हैं!`);
+      }
+    }
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      document.getElementById('adminActiveBanner').classList.add('hidden');
+      document.getElementById('adminLockBtn').innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+      renderPosts(currentFilterDistrict);
+      safeCreateIcons();
+    }
+
+    function renderAdminPending() {
+      const list = document.getElementById('adminPendingList');
+      const count = document.getElementById('pendingCount');
+      const statPending = document.getElementById('statPendingCount');
+      if (!list || !count) return;
+
+      count.innerText = pendingApplications.length;
+      if (statPending) statPending.innerText = pendingApplications.length;
+      list.innerHTML = '';
+
+      if (pendingApplications.length === 0) {
+        list.innerHTML = `<div class="text-center py-4 text-xs text-gray-500">कोई नया आवेदन लंबित नहीं है।</div>`;
+        return;
+      }
+
+      pendingApplications.forEach(app => {
+        const item = document.createElement('div');
+        item.className = "p-3 bg-gray-50 rounded-xl border border-gray-200 text-xs space-y-1.5";
+        item.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-gray-900">${app.name} (${app.district})</span>
+            <span class="text-[10px] text-gray-500">${app.applyDate || ''}</span>
+          </div>
+          <div class="text-[11px] text-gray-600">DL: <b>${app.dl}</b> | फोन: <b>${app.phone}</b> | वाहन: ${app.vehicleType}</div>
+          <div class="flex space-x-2 pt-1">
+            <button onclick="approveApplicant('${app.id}')" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-1.5 rounded-lg text-[11px] flex items-center justify-center gap-1">
+              <i data-lucide="check" class="w-3.5 h-3.5"></i> मंज़ूर करें (Approve)
+            </button>
+            <button onclick="rejectApplicant('${app.id}')" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-3 py-1.5 rounded-lg text-[11px]">
+              रद्द
+            </button>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+      safeCreateIcons();
+    }
+
+    function renderAdminApprovedMembers() {
+      const list = document.getElementById('adminApprovedList');
+      const count = document.getElementById('approvedCount');
+      const statApproved = document.getElementById('statApprovedCount');
+      const searchInput = document.getElementById('adminApprovedSearch');
+      if (!list || !count) return;
+
+      count.innerText = approvedMembers.length;
+      if (statApproved) statApproved.innerText = approvedMembers.length;
+
+      const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      const filtered = q
+        ? approvedMembers.filter(m =>
+            `${m.name || ''} ${m.district || ''} ${m.phone || ''} ${m.dl || ''} ${m.memberNo || m.id || ''}`
+              .toLowerCase()
+              .includes(q)
+          )
+        : approvedMembers;
+
+      list.innerHTML = '';
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="text-center py-4 text-xs text-gray-500">${q ? 'खोज के अनुसार कोई सदस्य नहीं मिला।' : 'अभी कोई सत्यापित पहचान पत्र नहीं है।'}</div>`;
+        return;
+      }
+
+      filtered.forEach(m => {
+        const docId = m.docId || m.phone || m.id;
+        const memberNo = m.memberNo || m.id || '--';
+        const safeName = (m.name || 'सदस्य').replace(/'/g, "\\'");
+        const item = document.createElement('div');
+        item.className = "p-3 bg-green-50/50 rounded-xl border border-green-200 text-xs space-y-2";
+        item.innerHTML = `
+          <div class="flex items-start space-x-2.5">
+            <div class="w-11 h-12 rounded-lg bg-white border border-green-300 overflow-hidden flex items-center justify-center flex-shrink-0">
+              ${m.photo ? `<img src="${m.photo}" class="w-full h-full object-cover">` : `<span class="font-bold text-green-700 text-sm">${(m.name || 'स').charAt(0)}</span>`}
+            </div>
+            <div class="flex-1 min-w-0 space-y-0.5">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-gray-900 truncate">${m.name || '--'}</span>
+                <span class="text-[9px] bg-green-600 text-white font-bold px-1.5 py-0.5 rounded flex-shrink-0">सत्यापित</span>
+              </div>
+              <div class="text-[10px] font-bold text-red-700">कार्ड नं: ${memberNo}</div>
+              <div class="text-[11px] text-gray-700">जिला: <b>${m.district || '--'}</b> | ब्लड: <b>${m.blood || '--'}</b></div>
+              <div class="text-[11px] text-gray-600">DL: <b>${m.dl || '--'}</b> | वाहन: ${m.vehicleType || '--'}</div>
+              <div class="text-[10px] text-gray-500">मो: <b>${m.phone || '--'}</b> | जुड़ाव: ${m.joinedDate || '--'}</div>
+            </div>
+          </div>
+          <div class="flex space-x-2 pt-1 border-t border-green-100">
+            <a href="tel:${m.phone || ''}" class="flex-1 bg-white hover:bg-gray-100 text-gray-800 border border-gray-300 font-bold py-1.5 rounded-lg text-[11px] flex items-center justify-center gap-1">
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-green-600"></i> कॉल करें
+            </a>
+            <button onclick="deleteMemberHandler('${docId}', '${safeName}', '${m.phone || ''}')" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-1.5 rounded-lg text-[11px] flex items-center justify-center gap-1">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> पहचान पत्र हटाएं
+            </button>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+      safeCreateIcons();
+    }
+
+    async function deleteMemberHandler(docId, name, phone) {
+      if (!confirm(`क्या आप वाकई [${name}] का सत्यापित पहचान पत्र हटाना/रद्द करना चाहते हैं?`)) return;
+      try {
+        await window.cloudBackend.deleteApprovedMember(docId, phone);
+        if (!window.cloudBackend.isCloudConnected) {
+          approvedMembers = window.cloudBackend.getData().members || [];
+          renderAdminApprovedMembers();
+        }
+        loadCurrentDriverUI();
+        alert(`[${name}] का पहचान पत्र सफलतापूर्वक हटा दिया गया है।`);
+      } catch (e) {
+        alert("पहचान पत्र हटाने में समस्या आई, कृपया इंटरनेट चेक करें।");
+      }
+    }
+
+    function renderAdminSOS(alerts = []) {
+      const list = document.getElementById('adminSosList');
+      const count = document.getElementById('sosCount');
+      if (!list || !count) return;
+
+      count.innerText = alerts.length;
+      list.innerHTML = '';
+
+      if (alerts.length === 0) {
+        list.innerHTML = `<div class="text-center py-3 text-xs text-gray-500">अभी कोई सक्रिय SOS अलर्ट नहीं है।</div>`;
+        return;
+      }
+
+      alerts.forEach(al => {
+        const row = document.createElement('div');
+        row.className = "p-2.5 bg-white rounded-xl border border-red-200 text-xs space-y-1";
+        row.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-red-700">🚨 ${al.driver || 'ड्राइवर साथी'}</span>
+            <span class="text-[10px] text-gray-500">${al.timestamp || ''}</span>
+          </div>
+          <div class="text-[11px] text-gray-700">स्थान: ${al.location || 'उपलब्ध नहीं'}</div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    async function approveApplicant(id) {
+      const appObj = pendingApplications.find(a => String(a.id) === String(id));
+      const approved = await window.cloudBackend.approveMember(id, appObj);
+      if (approved) {
+        alert(`सदस्य [${approved.name}] को सफलतापूर्वक मंज़ूर किया गया!\nनया सदस्यता नंबर: ${approved.id}`);
+        if (!window.cloudBackend.isCloudConnected) {
+          const d = window.cloudBackend.getData();
+          pendingApplications = d.pendingApplications || [];
+          approvedMembers = d.members || [];
+          renderAdminPending();
+          renderAdminApprovedMembers();
+        }
+      }
+    }
+
+    async function rejectApplicant(id) {
+      if (confirm("क्या आप इस आवेदन को निरस्त करना चाहते हैं?")) {
+        await window.cloudBackend.rejectMember(id);
+        if (!window.cloudBackend.isCloudConnected) {
+          const d = window.cloudBackend.getData();
+          pendingApplications = d.pendingApplications || [];
+          approvedMembers = d.members || [];
+          renderAdminPending();
+          renderAdminApprovedMembers();
+        }
+      }
+    }
+
+    async function publishAppUpdateFromAdmin() {
+      const versionCode = document.getElementById('updVersionCode').value;
+      const versionName = document.getElementById('updVersionName').value;
+      const title = document.getElementById('updTitle').value;
+      const notes = document.getElementById('updNotes').value;
+      const updateUrl = document.getElementById('updUrl').value;
+      const isLiveWebUpdate = document.getElementById('updIsLiveWeb').checked;
+      const forceUpdate = document.getElementById('updForce').checked;
+
+      try {
+        await window.cloudBackend.publishAppUpdate({
+          versionCode, versionName, title, notes, updateUrl, isLiveWebUpdate, forceUpdate
+        });
+        alert(`अपडेट ${versionName} सफलतापूर्वक जारी हो गया! अब जो भी ड्राइवर ऐप खोलेगा उसे तुरंत अपडेट का पॉपअप दिखेगा।`);
+      } catch (e) {
+        alert("अपडेट पब्लिश करने के लिए Firebase क्लाउड कनेक्शन ज़रूरी है।");
+      }
+    }
+
+    function showUpdateModal(upd) {
+      document.getElementById('updateVersionBadge').innerText = `v${upd.versionName || 'नया वर्जन'}`;
+      document.getElementById('updateModalTitle').innerText = upd.title || 'नया ऐप अपडेट उपलब्ध है!';
+      document.getElementById('updateModalNotes').innerText = upd.notes || '';
+      const laterBtn = document.getElementById('updateLaterBtn');
+      if (laterBtn) laterBtn.classList.toggle('hidden', Boolean(upd.forceUpdate));
+      document.getElementById('updateAppModal').classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function dismissUpdateModal() {
+      updateDismissed = true;
+      document.getElementById('updateAppModal').classList.add('hidden');
+    }
+
+    function applyAppUpdateNow() {
+      if (!latestUpdateConfig || !latestUpdateConfig.updateUrl) {
+        window.location.reload();
+        return;
+      }
+      if (latestUpdateConfig.isLiveWebUpdate) {
+        localStorage.setItem('UP_DRIVER_APPLIED_LIVE_VERSION', String(latestUpdateConfig.versionCode || ''));
+        const sep = latestUpdateConfig.updateUrl.includes('?') ? '&' : '?';
+        window.location.href = `${latestUpdateConfig.updateUrl}${sep}v=${latestUpdateConfig.versionCode || Date.now()}`;
+      } else {
+        window.open(latestUpdateConfig.updateUrl, '_blank');
+      }
+    }
+
+    // ================= CREATE POST =================
+    function openCreatePostModal(presetCat = null) {
+      const driver = window.cloudBackend.getCurrentDriver();
+      if (!driver || !driver.name) {
+        alert("सूचना भेजने से पहले कृपया अपनी जानकारी (नाम व नंबर) भरकर लॉगिन करें।");
+        openDriverLoginModal(true);
+        return;
+      }
+      document.getElementById('postAuthorPreview').innerText = `${driver.name} (${driver.district})`;
+      if (presetCat) document.getElementById('postCategorySelect').value = presetCat;
+      document.getElementById('createPostModal').classList.remove('hidden');
+    }
+
+    function closeCreatePostModal() {
+      document.getElementById('createPostModal').classList.add('hidden');
+    }
+
+    async function submitNewPost() {
+      const driver = window.cloudBackend.getCurrentDriver();
+      if (!driver || !driver.name) {
+        openDriverLoginModal(true);
+        return;
+      }
+      const content = document.getElementById('postContentInput').value.trim();
+      const cat = document.getElementById('postCategorySelect').value;
+      const dist = document.getElementById('postDistrictValue').value || driver.district;
+      if (!content) return alert("कृपया संदेश लिखें!");
+
+      let catColor = "bg-amber-100 text-amber-800";
+      if (cat.includes("चेकिंग")) catColor = "bg-blue-100 text-blue-800";
+      if (cat.includes("दुर्घटना") || cat.includes("मदद")) catColor = "bg-red-100 text-red-800";
+      if (cat.includes("सूचना")) catColor = "bg-purple-100 text-purple-800";
+
+      const created = await window.cloudBackend.createPost({
+        author: driver.name,
+        district: dist,
+        category: cat,
+        categoryColor: catColor,
+        content: content
+      });
+
+      // Immediately show the shared post in the sender's own feed & switch filter to 'all'
+      if (created && !posts.some(p => String(p.id) === String(created.id))) {
+        posts.unshift(created);
+      }
+      closeCreatePostModal();
+      document.getElementById('postContentInput').value = '';
+      filterPosts('all', document.getElementById('pill-all'));
+    }
+
+    async function manualRefreshPosts() {
+      try {
+        const fresh = await window.cloudBackend.fetchPostsOnce();
+        if (fresh) {
+          posts = fresh;
+          renderPosts(currentFilterDistrict);
+        }
+      } catch (e) {
+        alert("ताज़ा करने में समस्या आई, कृपया इंटरनेट चेक करें।");
+      }
+    }
+
+    function voiceTypeMessage() {
+      const dist = document.getElementById('postDistrictValue').value || 'बलिया';
+      document.getElementById('postContentInput').value = `${dist} बाईपास के पास बहुत जाम लगा हुआ है, भाई लोग ध्यान से निकलें।`;
+    }
+    function startVoiceRecordDemo() {
+      openCreatePostModal();
+    }
+    function speakText(txt) {
+      if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = 'hi-IN';
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    // ================= SOS EMERGENCY =================
+    let sosTimer = null;
+    function triggerEmergencySOS() {
+      const driver = window.cloudBackend.getCurrentDriver();
+      const locLabel = driver ? `${driver.district} क्षेत्र (GPS प्रयास)` : "उत्तर प्रदेश हाईवे";
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const coords = `${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
+            document.getElementById('sosLocationText').innerText = `GPS: ${coords}`;
+            window.cloudBackend.logSOS({ location: `GPS (${coords}) - ${locLabel}` });
+          },
+          () => {
+            window.cloudBackend.logSOS({ location: locLabel });
+          },
+          { timeout: 3000 }
+        );
+      } else {
+        window.cloudBackend.logSOS({ location: locLabel });
+      }
+
+      document.getElementById('sosAlertModal').classList.remove('hidden');
+      let seconds = 5;
+      const countdownEl = document.getElementById('sosCountdown');
+      if (sosTimer) clearInterval(sosTimer);
+      sosTimer = setInterval(() => {
+        seconds--;
+        if (seconds > 0) {
+          countdownEl.innerText = `ऑटो कॉल: ${seconds} सेकंड में...`;
+        } else {
+          clearInterval(sosTimer);
+          window.location.href = "tel:8827749445";
+        }
+      }, 1000);
+    }
+    function cancelSOSAlert() {
+      if (sosTimer) clearInterval(sosTimer);
+      document.getElementById('sosAlertModal').classList.add('hidden');
+    }
+
+    function downloadCardAlert() { window.print(); }
+    function toggleAccordion(id) {
+      document.getElementById(`content-${id}`).classList.toggle('hidden');
+    }
+    let isNight = false;
+    function toggleNightMode() {
+      isNight = !isNight;
+      document.getElementById('appContainer').classList.toggle('invert', isNight);
+    }
+  </script>
+</body>
+</html>

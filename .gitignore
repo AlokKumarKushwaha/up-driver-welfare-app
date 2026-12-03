@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Firebase cache
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# Android / Gradle build outputs & local IDE files
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+.idea/
+*.iml
+
+# OS / Editor
+.DS_Store
+Thumbs.db

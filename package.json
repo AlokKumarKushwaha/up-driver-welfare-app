@@ -1,0 +1,25 @@
+{
+  "name": "up-driver-welfare-association",
+  "version": "1.0.0",
+  "description": "Official Mobile App for All Uttar Pradesh Driver Welfare Association",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'Static web assets ready in root'",
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync",
+    "cap:open": "npx cap open android"
+  },
+  "keywords": [
+    "driver-union",
+    "uttar-pradesh",
+    "welfare",
+    "sos"
+  ],
+  "author": "All Uttar Pradesh Driver Welfare Association",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  }
+}
