@@ -1,8 +1,8 @@
 // Real-Time Cloud Sync Engine (Firebase Firestore + Local Fallback)
 // ऑल उत्तर प्रदेश ड्राइवर वेलफेयर एसोसिएशन
 
-window.APP_VERSION = '2.2.0';
-window.APP_VERSION_CODE = 5;
+window.APP_VERSION = '2.3.0';
+window.APP_VERSION_CODE = 6;
 window.DEFAULT_ADMIN_PIN = '7623';
 
 const DEFAULT_POSTS = [
@@ -598,6 +598,14 @@ class CloudBackendManager {
       return doc.exists ? doc.data() : null;
     }
     return null;
+  }
+
+  async clearAppUpdate() {
+    if (this.isCloudConnected && this.db) {
+      await this.db.collection('app_config').doc('update_info').delete();
+      return true;
+    }
+    return false;
   }
 
   // ================= ADMIN SECURITY PIN MANAGEMENT =================
