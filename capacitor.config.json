@@ -3,6 +3,7 @@
   "appName": "UP ड्राइवर महासंघ",
   "webDir": "www",
   "server": {
+    "url": "https://up-driver-union.web.app",
     "androidScheme": "https",
     "allowNavigation": [
       "up-driver-union.web.app",
